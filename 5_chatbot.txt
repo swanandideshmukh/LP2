@@ -1,0 +1,89 @@
+import re
+
+def chatbot_response(user_input):
+
+    user_input = user_input.lower().strip()
+
+    responses = {
+
+        r"\b(1|hello|hi|hey)\b":
+        "Hello! Welcome to BookMyPlay Pune. How can I assist you today?",
+
+        r"\b(2|how are you)\b":
+        "I'm doing great! I'm here to help you book play tickets in Pune.",
+
+        r"\b(3|book ticket|play booking|book play)\b":
+        "Sure! Please tell me the play name and preferred date.",
+
+        r"\b(4|cancel ticket|cancellation)\b":
+        "You can cancel your ticket from the 'My Bookings' section. Need help with it?",
+
+        r"\b(5|refund status|refund)\b":
+        "Refunds are usually processed within 5-7 working days after cancellation.",
+
+        r"\b(6|available plays|shows)\b":
+        "Popular plays currently running in Pune include comedy, drama, and Marathi theatre shows.",
+
+        r"\b(7|ticket price|fare|price)\b":
+        "Ticket prices depend on the play and seating category. Please mention the play name.",
+
+        r"\b(8|offers|discounts)\b":
+        "Use code 'PLAY10' to get 10% off on your first booking!",
+
+        r"\b(9|payment options|payment methods)\b":
+        "We accept UPI, credit/debit cards, net banking, and wallets.",
+
+        r"\b(10|show timings|timings)\b":
+        "Most plays have evening shows between 6 PM and 9 PM. Please mention the play name for exact timings.",
+
+        r"\b(11|customer care|support)\b":
+        "You can contact our customer support at 1800-555-2025.",
+
+        r"\b(12|venue location|theatre address)\b":
+        "Popular venues include Bal Gandharva Rang Mandir, Yashwantrao Chavan Natyagruha, and Balgandharva Theatre.",
+
+        r"\b(13|food policy|snacks)\b":
+        "Outside food is generally not allowed inside theatres.",
+
+        r"\b(14|seat types|vip seats|balcony)\b":
+        "We offer Regular, Premium, and VIP seating categories depending on the venue.",
+
+        r"\b(15|rating|reviews)\b":
+        "You can check audience ratings and reviews before booking your tickets.",
+
+        r"\b(16|reschedule ticket|change booking)\b":
+        "Some plays allow rescheduling. Please share your booking ID for assistance.",
+
+        r"\b(17|popular plays|best plays)\b":
+        "Popular Pune plays include Marathi comedy shows, experimental theatre, and musical dramas.",
+
+        r"\b(18|bye|exit)\b":
+        "Goodbye! Enjoy your show with BookMyPlay Pune!"
+    }
+
+    for pattern, response in responses.items():
+
+        if re.search(pattern, user_input):
+            return response
+
+    return "I'm sorry, I couldn't understand that. Could you please rephrase your question about plays or ticket booking?"
+
+
+# Chatbot interaction loop
+
+print("Welcome to BookMyPlay Pune!")
+print("Your Play Ticket Booking Assistant")
+print("Type 'exit' to end the conversation.\n")
+
+while True:
+
+    user_message = input("You: ")
+
+    if user_message.lower() in ["bye", "exit"]:
+
+        print("Chatbot: Goodbye! Enjoy your show!")
+        break
+
+    response = chatbot_response(user_message)
+
+    print("Chatbot:", response)

@@ -1,0 +1,84 @@
+import heapq
+
+def get_winner(board):
+    wins = [(0,1,2),(3,4,5),(6,7,8),
+            (0,3,6),(1,4,7),(2,5,8),
+            (0,4,8),(2,4,6)]
+    for a,b,c in wins:
+        if board[a] == board[b] == board[c] != " ":
+            return board[a]
+    return None
+
+def heuristic(board):
+    winner = get_winner(board)
+    if winner == "X": return 0
+    if winner == "O": return 10
+    return 5
+
+def astar(board, turn):
+    start = tuple(board)
+    open_list = [(heuristic(board), start, turn, [])]
+    visited = set()
+
+    while open_list:
+        f, current, cur_turn, path = heapq.heappop(open_list)
+        if current in visited:
+            continue
+        visited.add(current)
+
+        winner = get_winner(current)
+        if winner or " " not in current:
+            return path
+
+        for i in range(9):
+            if current[i] == " ":
+                new_board = list(current)
+                new_board[i] = cur_turn
+                new_board = tuple(new_board)
+                new_path = path + [i]
+                next_turn = "O" if cur_turn == "X" else "X"
+                g = len(new_path)
+                h = heuristic(new_board)
+                f = g + h
+                heapq.heappush(open_list, (f, new_board, next_turn, new_path))
+    return []
+
+def print_board(board):
+    print()
+    for i in range(0, 9, 3):
+        print(f" {board[i]} | {board[i+1]} | {board[i+2]} ")
+        if i < 6:
+            print("---|---|---")
+    print()
+
+board = [" "] * 9
+turn = "X"
+
+print("=== TIC TAC TOE with A* ===")
+
+while True:
+    print_board(board)
+    winner = get_winner(board)
+
+    if winner:
+        print(winner + " wins!")
+        break
+    if " " not in board:
+        print("Its a Draw!")
+        break
+
+    if turn == "X":
+    
+        path = astar(board, "X")
+        if path:
+            move = path[0]
+            board[move] = "X"
+            print("AI placed X at position " + str(move))
+    else:
+        move = int(input("Your turn (O) - Enter position (0-8): "))
+        if board[move] != " ":
+            print("Invalid move! Try again.")
+            continue
+        board[move] = "O"
+
+    turn = "O" if turn == "X" else "X"
